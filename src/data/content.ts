@@ -8,8 +8,8 @@ export const site = {
   docs: "https://github.com/huozhi/sugar-high/blob/main/docs/API.md",
   migration: "https://github.com/huozhi/sugar-high/blob/main/docs/MIGRATION.md",
   benchmarks: "https://github.com/huozhi/sugar-high/blob/main/docs/BENCHMARK.md",
-  react: "https://sugar-high.vercel.app/react",
-  remark: "https://sugar-high.vercel.app/remark",
+  react: "https://github.com/huozhi/sugar-high/tree/main/packages/react",
+  remark: "https://github.com/huozhi/sugar-high/tree/main/packages/remark",
   license: "https://opensource.org/license/mit/",
 };
 

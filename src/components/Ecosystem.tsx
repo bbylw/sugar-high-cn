@@ -45,7 +45,7 @@ export function Ecosystem() {
           <p>带高亮的 Code，以及 textarea 叠加层 Editor。两个导出，可以拆开用。</p>
           <CodeBlock code={reactCode} lang="typescript" file="app.tsx" />
           <a className="text-link" href={site.react} target="_blank" rel="noreferrer noopener">
-            打开 React 演示
+            查看 React 集成
           </a>
         </article>
 
@@ -58,7 +58,7 @@ export function Ecosystem() {
           <p>处理 Markdown 时顺手上色。围栏别名走同一套映射，区间元数据直接驱动行高亮。</p>
           <CodeBlock code={remarkCode} lang="markdown" file="README.md" />
           <a className="text-link" href={site.remark} target="_blank" rel="noreferrer noopener">
-            打开 Remark 演示
+            查看 Remark 集成
           </a>
         </article>
 

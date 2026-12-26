@@ -2759,6 +2759,7 @@ ol {
     font-size: 8px;
   }
 
+  .announcement span:nth-of-type(4),
   .announcement span:nth-of-type(5),
   .announcement span:nth-of-type(6),
   .announcement span:nth-of-type(7) {
@@ -3139,6 +3140,7 @@ ol {
     gap: 8px;
   }
 
+  .announcement span:nth-of-type(2),
   .announcement span:nth-of-type(3),
   .announcement span:nth-of-type(4) {
     display: none;
