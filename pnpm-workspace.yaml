@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - "@fontsource-variable/bricolage-grotesque@6.0.0"
+  - "@fontsource-variable/jetbrains-mono@6.0.0"
+  - "@fontsource/instrument-serif@6.0.0"
+  - sugar-high@2.8.2

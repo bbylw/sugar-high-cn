@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sugar High">
+  <rect width="64" height="64" rx="12" fill="#17140f"/>
+  <path d="M15 8h34l4 48H11L15 8Z" fill="#f3ead9"/>
+  <path d="M15 8h34l1 13H14L15 8Z" fill="#d9542b"/>
+  <path d="M11 56h42l-3-10H14l-3 10Z" fill="#d9542b"/>
+  <path d="M23 29h18M23 37h18M23 45h11" stroke="#17140f" stroke-width="3" stroke-linecap="square"/>
+</svg>

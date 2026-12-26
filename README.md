@@ -5,12 +5,20 @@
 
 轻量、零依赖的语法高亮库，面向 JavaScript、主流编程语言，以及编码智能体（coding agents）常生成的各类格式。可在浏览器和 JavaScript 运行时中运行，返回 HTML 且无需依赖 DOM。
 
-![Sugar High 预览图](https://repository-images.githubusercontent.com/453236442/9aa2144a-3a4c-4a93-a87f-92ca6a37ded6)
+![Sugar High 预览图](https://raw.githubusercontent.com/huozhi/sugar-high/main/apps/site/app/opengraph-image.png)
 
 ## 安装
 
 ```sh
 npm install sugar-high
+```
+
+## 智能体技能
+
+通过 Skills CLI 为 AI 编码智能体安装 Sugar High 指南：
+
+```sh
+npx skills add huozhi/sugar-high --skill sugar-high
 ```
 
 ## 高亮代码
@@ -44,17 +52,15 @@ lang('jsonc') // 'json'
 lang('.yml')  // 'yaml'
 ```
 
-如果已经拿到规范名称，直接传入即可——无需调用 `lang()`。
+如果已经拿到规范名称，直接传入即可，无需调用 `lang()`。
 
 完整的映射与规范化行为，请参阅 [API 参考](https://github.com/huozhi/sugar-high/blob/main/docs/API.md#lang-mapping)。
 
 ## 内置语言
 
-`javascript`、`typescript`、`css`、`python`、`c`、`go`、`java`、`rust`、`json`、`diff`、`shell`、
-`cpp`、`csharp`、`sql`、`html`、`yaml`、`markdown`、`kotlin`、`swift`、`php`、`toml`、`powershell`、
-`dockerfile`、`graphql`、`hcl`。
+`javascript`、`typescript`、`css`、`python`、`c`、`go`、`glsl`、`java`、`rust`、`json`、`diff`、`shell`、`cpp`、`csharp`、`sql`、`html`、`vue`、`svelte`、`yaml`、`markdown`、`plaintext`、`ruby`、`kotlin`、`swift`、`php`、`toml`、`powershell`、`dockerfile`、`graphql`、`hcl`、`zig`、`lua`、`elixir`。
 
-相关方言共用同一套实现：JavaScript 包含 JSX，TypeScript 包含 TSX，JSON 包含 JSONC 注释，Shell 包含 sh/Bash/Zsh，HCL 包含 Terraform。
+相关方言共用同一套实现：JavaScript 包含 JSX，TypeScript 包含 TSX，JSON 包含 JSONC 注释，Shell 包含 sh/Bash/Zsh，HTML 目前为 Vue 与 Svelte 提供基础高亮，HCL 包含 Terraform。
 
 ## 可组合的核心
 
@@ -72,11 +78,38 @@ const html = render(parsed, {
 })
 ```
 
-若需要内置语言及一步到位的 `highlight()`，请使用默认的 `sugar-high` 导出。
+如果在意包体积，且只需要少数内置语言，可以直接导入它们的配置，而不是从 `sugar-high` 或 `sugar-high/lang` 加载完整注册表：
+
+```js
+import { parse, render } from 'sugar-high/core'
+import * as css from 'sugar-high/lang/css'
+import * as python from 'sugar-high/lang/python'
+
+const languages = { css, python }
+
+const highlight = (code, language) =>
+  render(parse(code, languages[language]))
+```
+
+需要内置语言与一步到位的 `highlight()` 时，请使用默认的 `sugar-high` 导出。
+
+若要为项目专用的 GLSL 类型做扩展，可以先复制内置配置，再添加自己的类型集合：
+
+```js
+import { parse, render } from 'sugar-high/core'
+import * as glsl from 'sugar-high/lang/glsl'
+
+const shader = {
+  ...glsl,
+  typeKeywords: new Set([...glsl.typeKeywords, 'myVector']),
+}
+
+render(parse('myVector color;', shader))
+```
 
 ## 自定义 Token
 
-使用 `cx` 传入类映射（class map）。它兼容工具类 CSS、CSS Modules 与全局样式，同时保留 Sugar High 的语义化 token 类。
+使用 `cx` 传入类映射。它兼容工具类 CSS、CSS Modules 与全局样式，同时保留 Sugar High 的语义化 token 类。
 
 ```js
 highlight(source, {
@@ -163,7 +196,7 @@ pre code {
 
 ## React
 
-[`@sugar-high/react`](https://sugar-high.vercel.app/react) 提供了带高亮的 `<Code />` 代码块，以及基于 textarea 叠加层的 `<Editor />`，两者作为独立、可组合的导出提供。
+[`@sugar-high/react`](https://sugar-high.vercel.app/react) 提供带高亮的 `<Code />` 代码块，以及基于 textarea 叠加层的 `<Editor />`，两者作为独立、可组合的导出提供。
 
 ```tsx
 import { Code, Editor } from '@sugar-high/react'
@@ -174,12 +207,38 @@ import { Code, Editor } from '@sugar-high/react'
 
 ## Remark
 
-[`@sugar-high/remark`](https://sugar-high.vercel.app/remark) 在处理 Markdown 的同时高亮围栏代码块。围栏别名同样通过 `lang()` 映射进行规范化。
+[`@sugar-high/remark`](https://sugar-high.vercel.app/remark) 在处理 Markdown 的同时高亮围栏代码块。围栏别名通过同一套 `lang()` 映射进行规范化。
 
 ## API
 
-包导出、完整的语言映射、高亮选项及更底层的函数，请参阅 [`docs/API.md`](https://github.com/huozhi/sugar-high/blob/main/docs/API.md)。从 v1 升级？请阅读
+包导出、完整语言映射、高亮选项以及更底层的函数，请参阅 [`docs/API.md`](https://github.com/huozhi/sugar-high/blob/main/docs/API.md)。从 v1 升级？请阅读
 [v2 迁移指南](https://github.com/huozhi/sugar-high/blob/main/docs/MIGRATION.md)。
+
+## 基准测试
+
+Sugar High、PrismJS 与 highlight.js 高亮相同的生成 TypeScript 文件：
+
+<!-- benchmark:start -->
+2026-10-24 测量，环境为 Node v26.5.0、darwin arm64、Apple M4。
+
+| TypeScript | Sugar High 2.6.3 | PrismJS 1.30.0 | highlight.js 11.12.0 |
+| --- | ---: | ---: | ---: |
+| 压缩后（KiB） | 12.11 | 14.58 | 29.49 |
+| Gzip（KiB） | 5.16 | 5.50 | 11.18 |
+| 11 KiB | 0.53 | 1.19 | 2.13 |
+| 100 KiB | 5.68 | 14.63 | 23.06 |
+| 500 KiB | 36.19 | 91.81 | 120.82 |
+
+每个文件的中位耗时，单位为毫秒；越低越好。预热后计时 5 次。
+体积为仅含 TypeScript 的浏览器包，使用 Bun 压缩；Gzip 使用第 9 级。不包含主题 CSS。
+不包含加载与初始化时间。三个库都将相同的生成 TypeScript 高亮为 HTML，并使用显式语言；语法与 HTML 输出不同，这不衡量高亮质量或浏览器渲染速度。结果会随机器与工作负载变化。
+<!-- benchmark:end -->
+
+运行 `pnpm --filter sugar-high benchmark:large --write` 可刷新此表与[网站对比](https://sugar-high.vercel.app/#benchmarks)，二者使用同一次测量。方法和选项见[基准测试说明](https://github.com/huozhi/sugar-high/blob/main/docs/BENCHMARK.md)。
+
+### 小解析器，刚好够用的上下文
+
+没有上下文时，正则匹配可能误判 token。Sugar High 的小解析器会跟踪用于高亮的“宽松上下文”，比抽象语法树（AST）轻得多；它让 token 保持上下文，同时在正确性、包体积与速度之间取得平衡。
 
 ## 许可证
 
